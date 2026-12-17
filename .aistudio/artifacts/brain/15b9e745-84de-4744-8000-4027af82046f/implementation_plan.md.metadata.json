@@ -1,0 +1,6 @@
+{
+  "summary": "Updated implementation plan detailing the exact 5 root causes preventing ARİF Portfolio data and Ders İçi Tutum star ratings from persisting across sessions, and the complete fix for canonical Firestore persistence, safe loading, live auto-save, and viewport-pinned Save bar.",
+  "updatedAt": "2026-12-01T16:03:43.406726504Z",
+  "requestFeedback": true,
+  "userFacing": true
+}

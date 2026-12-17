@@ -1,0 +1,6 @@
+{
+  "summary":  "İl ve İlçe Milli Eğitim ekranlarının tamamen gerçek Firestore verilerine bağlanması, 4 yeni bölgesel raporun (LGS/Deneme Başarı, Yazılı Sınav Kazanım Analizi, Okuryazarlık, Devam-Davranış-Rehberlik) eklenmesi, veri giren okulların üstte sıralanması ve canlı okul karnesi ile PDF/Excel dışa aktarım özelliklerinin mimari ve görsel uygulama planı.",
+  "updatedAt":  "2026-12-14T07:36:39.245331387Z",
+  "requestFeedback":  true,
+  "userFacing":  true
+}
