@@ -1,0 +1,185 @@
+{
+  "entities": {
+    "SupportTicket": {
+      "title": "Support Ticket",
+      "description": "A support request from a school admin to the system administrator.",
+      "type": "object",
+      "properties": {
+        "schoolId": { "type": "string", "description": "ID of the school" },
+        "schoolName": { "type": "string", "description": "Name of the school" },
+        "senderName": { "type": "string", "description": "Name of the person who opened the ticket" },
+        "senderEmail": { "type": "string", "format": "email", "description": "Email of the person who opened the ticket" },
+        "senderRole": { "type": "string", "enum": ["admin", "teacher", "superadmin"], "description": "Role of the sender" },
+        "subject": { "type": "string", "description": "Subject of the support request" },
+        "status": { "type": "string", "enum": ["open", "answered", "closed"], "description": "Current status of the ticket" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Last update timestamp" },
+        "messages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "senderName": { "type": "string" },
+              "senderRole": { "type": "string" },
+              "content": { "type": "string" },
+              "date": { "type": "string", "format": "date-time" }
+            }
+          }
+        }
+      },
+      "required": ["schoolId", "senderName", "subject", "status", "createdAt", "messages"]
+    },
+    "PlatformSetting": {
+      "title": "Platform Setting",
+      "description": "Global platform settings such as branding logo, login screen announcement, and maintenance mode.",
+      "type": "object",
+      "properties": {
+        "logoUrl": { "type": "string" },
+        "text": { "type": "string" },
+        "isActive": { "type": "boolean" },
+        "message": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string" }
+      }
+    },
+    "PlatformChangeLog": {
+      "title": "Platform Change Log",
+      "description": "Chronological release notes and improvement summaries managed from the Super Admin panel.",
+      "type": "object",
+      "properties": {
+        "date": { "type": "string", "format": "date-time" },
+        "title": { "type": "string" },
+        "summary": { "type": "string" },
+        "category": { "type": "string", "enum": ["feature", "improvement", "security", "fix", "performance"] },
+        "module": { "type": "string" },
+        "version": { "type": "string" },
+        "author": { "type": "string" },
+        "source": { "type": "string", "enum": ["system", "custom"] }
+      },
+      "required": ["date", "title", "summary", "category", "module"]
+    },
+    "ArifModuleSettings": {
+      "title": "ARİF Module Settings",
+      "description": "School-scoped configuration for Talebe Profili, Yaşam Becerileri, Veri Giriş criteria, 100-point holistic performance weights, and guidance/club defaults.",
+      "type": "object",
+      "properties": {
+        "talebeProfili": { "type": "object" },
+        "yasamBecerileri": { "type": "object" },
+        "veriGiris": { "type": "object" },
+        "holisticWeights": { "type": "object" },
+        "guidanceAndClubs": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string" }
+      }
+    },
+    "AlimModuleSettings": {
+      "title": "ALİM Module Settings",
+      "description": "School-scoped configuration for Kelimelik, Makale Okulu & Edebiyat Köşesi, Hızlı Okuma, Homework/Badge rules, and BEP templates & default board signatures.",
+      "type": "object",
+      "properties": {
+        "kelimelik": { "type": "object" },
+        "makaleEdebiyat": { "type": "object" },
+        "hizliOkuma": { "type": "object" },
+        "homeworkBadges": { "type": "object" },
+        "bep": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string" }
+      }
+    },
+    "PusulaModuleSettings": {
+      "title": "Pusula Module Settings",
+      "description": "School-scoped configuration for Pusula curriculum topics, resource book pool, exam thresholds/PDF signature block, weekly question targets, and coaching templates.",
+      "type": "object",
+      "properties": {
+        "curriculum": { "type": "object" },
+        "exams": { "type": "object" },
+        "coaching": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string" }
+      }
+    },
+    "BranchPermissions": {
+      "title": "Branch & Module Permissions",
+      "description": "School-scoped customizable branch-to-module access matrix and optional per-teacher extra module grants.",
+      "type": "object",
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "matrix": { "type": "object" },
+        "userExtras": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string" }
+      }
+    }
+  },
+  "firestore": {
+    "/platform_settings/{settingId}": {
+      "schema": "PlatformSetting",
+      "description": "Global platform configuration docs (branding, announcement, maintenance)"
+    },
+    "/platform_changelog/{entryId}": {
+      "schema": "PlatformChangeLog",
+      "description": "Global Change Log entries added by Super Admins"
+    },
+    "/system_{schoolId}/arif_module_settings": {
+      "schema": "ArifModuleSettings",
+      "description": "School-level ARİF module criteria, weights, and rubric settings (system/arif_module_settings for default school)"
+    },
+    "/system_{schoolId}/alim_module_settings": {
+      "schema": "AlimModuleSettings",
+      "description": "School-level ALİM module word pools, targets, visibility, speed reading, homework/PDF limits, and BEP templates (system/alim_module_settings for default school)"
+    },
+    "/system_{schoolId}/pusula_module_settings": {
+      "schema": "PusulaModuleSettings",
+      "description": "School-level Pusula curriculum overrides, resource pool, exam warning/delta thresholds, PDF headers/signatures, and coaching templates (system/pusula_module_settings for default school)"
+    },
+    "/system_{schoolId}/rahle_content_settings": {
+      "schema": "RahleContentSettings",
+      "description": "School-level Rahle content pool (Sure/Dua, 60 Hadis, Dini Quiz, Arabic preset packs), risk/haslama/turn/league thresholds, motivation titles, and Hafiz graduate tracking settings (system/rahle_content_settings for default school)"
+    },
+    "/system_{schoolId}/branch_permissions": {
+      "schema": "BranchPermissions",
+      "description": "School-level customizable branch and module access matrix plus optional per-teacher extra module grants (system/branch_permissions for default school)"
+    },
+    "/support_tickets/{ticketId}": {
+      "schema": "SupportTicket",
+      "description": "Collection of support tickets"
+    },
+    "/mit_diagnostic_reports/{reportId}": {
+      "description": "MEB M.I.T diagnostic test results per student"
+    },
+    "/mit_mental_math_results/{recordId}": {
+      "description": "M.I.T mental math practice question attempts"
+    },
+    "/mit_study_sessions/{sessionId}": {
+      "description": "M.I.T 4-stage study room session results"
+    },
+    "/mit_analytics_config/{schoolId}": {
+      "description": "Per-school M.I.T manual level overrides and teacher-assigned topics/drills"
+    },
+    "/makale_submissions/{submissionId}": {
+      "description": "Student Makale Okulu article analysis submissions and teacher reviews per school"
+    },
+    "/pusula_custom_contents/{schoolId}": {
+      "description": "Teacher-uploaded custom topic study notes, attachments, and custom questions per school and curriculum topic"
+    },
+    "/pusula_study_assignments/{assignmentId}": {
+      "description": "Teacher-dispatched Pusula topic study and question practice assignments targeted to a student or class"
+    },
+    "/rahle_hadis_progress/{studentDocId}": {
+      "description": "Per-student Rahle 60 Hadis reading, memorization, personal note, and practice progress (also school-scoped as rahle_hadis_progress_{schoolId})"
+    },
+    "/rahle_dini_quiz/{studentDocId}": {
+      "description": "Per-student Rahle Dini Genel Kültür Yarışması high scores, category bests, and recent attempts (also school-scoped as rahle_dini_quiz_{schoolId})"
+    },
+    "/rahle_arabic_sets/{setId}": {
+      "description": "Teacher-created Rahle Arabic word and sentence study sets assigned to classes or students (also school-scoped as rahle_arabic_sets_{schoolId})"
+    },
+    "/rahle_arabic_progress/{studentDocId}": {
+      "description": "Per-student Rahle Arabic study session reports, per-word mistake counters, and Rahle AI personal study packs (also school-scoped as rahle_arabic_progress_{schoolId})"
+    },
+    "/rahle_hafiz_takip/{graduateId}": {
+      "description": "5-year graduate hafız follow-up records with departure date, education status, hafızlık relevance, phone contact, 1-5 year tracking statuses, interview logs, and automatic course invite alerts (also school-scoped as rahle_hafiz_takip_{schoolId})"
+    }
+  }
+}

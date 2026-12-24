@@ -1,0 +1,6 @@
+{
+  "summary": "Süper Yönetici Paneline her gün saat 23:50'de tüm sistemi otomatik yedekleyen, son 30 günün yedeğini bulutta saklayan, manuel/JSON yedekleme destekleyen ve ister tüm okulları ister yalnızca seçilen okulları geri yükleyebilen Yedekleme (Backup) sekmesi eklenmesi planı.",
+  "updatedAt": "2026-12-02T07:24:56.342620568Z",
+  "requestFeedback": true,
+  "userFacing": true
+}
